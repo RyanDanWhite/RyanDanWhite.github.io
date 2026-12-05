@@ -1223,8 +1223,8 @@
        AUTOMATIC START
        ====================================================================== */
 
-    function initialize() {
-        scan().catch(error => {
+    function runScan() {
+        return scan().catch(error => {
             console.error(
                 "Fingerprint scan failed:",
                 error
@@ -1235,6 +1235,58 @@
                 "Scan encountered an unexpected error"
             );
         });
+    }
+
+    function setPanelStatus(message) {
+        const element = document.getElementById("fingerprint-status");
+
+        if (element) {
+            element.textContent = message;
+        }
+    }
+
+    async function rescan() {
+        const button = document.getElementById("fingerprint-rescan");
+
+        if (button) {
+            button.disabled = true;
+            button.textContent = "Scanning...";
+        }
+
+        setPanelStatus("");
+
+        try {
+            await runScan();
+            setPanelStatus(`Rescanned at ${new Date().toLocaleTimeString()}.`);
+        } finally {
+            if (button) {
+                button.disabled = false;
+                button.textContent = "Rescan";
+            }
+        }
+    }
+
+    async function copyAsJson() {
+        const json = JSON.stringify({ ...state }, null, 2);
+
+        try {
+            await navigator.clipboard.writeText(json);
+            setPanelStatus("Copied as JSON.");
+        } catch {
+            setPanelStatus("The browser could not copy the JSON.");
+        }
+    }
+
+    function initialize() {
+        document
+            .getElementById("fingerprint-rescan")
+            ?.addEventListener("click", rescan);
+
+        document
+            .getElementById("fingerprint-copy")
+            ?.addEventListener("click", copyAsJson);
+
+        runScan();
     }
 
     if (document.readyState === "loading") {

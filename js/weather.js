@@ -177,6 +177,7 @@ async function fetchForecast(latitude, longitude) {
         ].join(","),
 
         hourly: [
+            "temperature_2m",
             "precipitation_probability",
             "cloud_cover"
         ].join(","),
@@ -436,36 +437,49 @@ function renderFrostRisk(forecast) {
     frostElement.classList.remove("active");
     frostElement.textContent = "";
 
-    const daily = forecast.daily;
+    const coldest = findColdestUpcomingHour(forecast);
 
-    let coldestIndex = -1;
-    let coldestTemperature = Infinity;
-
-    daily.temperature_2m_min.forEach((temperature, index) => {
-        if (
-            Number.isFinite(temperature) &&
-            temperature <= WEATHER_CONFIG.frostRiskTemperature &&
-            temperature < coldestTemperature
-        ) {
-            coldestIndex = index;
-            coldestTemperature = temperature;
-        }
-    });
-
-    if (coldestIndex < 0) {
+    if (!coldest) {
         return;
     }
 
-    const dayName = formatFrostDay(
-        daily.time[coldestIndex],
-        coldestIndex
-    );
-
     frostElement.textContent =
-        `Frost risk ${dayName} · Forecast low ` +
-        `${formatTemperature(coldestTemperature)}`;
+        `Frost risk ${formatFrostNight(coldest.time, forecast.current.time)}` +
+        ` · Forecast low ${formatTemperature(coldest.temperature)}`;
 
     frostElement.classList.add("active");
+}
+
+/*
+ * Uses hourly temperatures from the current hour onward, so a low that
+ * already happened this morning is ignored and the warning names the
+ * night the cold actually falls in.
+ */
+function findColdestUpcomingHour(forecast) {
+    const times = forecast.hourly?.time;
+    const temperatures = forecast.hourly?.temperature_2m;
+
+    if (!Array.isArray(times) || !Array.isArray(temperatures)) {
+        return null;
+    }
+
+    const currentHour = (forecast.current?.time || "").slice(0, 13);
+    let coldest = null;
+
+    times.forEach((time, index) => {
+        const temperature = temperatures[index];
+
+        if (
+            time.slice(0, 13) >= currentHour &&
+            Number.isFinite(temperature) &&
+            temperature <= WEATHER_CONFIG.frostRiskTemperature &&
+            (!coldest || temperature < coldest.temperature)
+        ) {
+            coldest = { time, temperature };
+        }
+    });
+
+    return coldest;
 }
 
 /* ==========================================================================
@@ -604,7 +618,7 @@ function createCacheKey(latitude, longitude) {
     const roundedLatitude = Number(latitude).toFixed(2);
     const roundedLongitude = Number(longitude).toFixed(2);
 
-    return `startpage-weather-${roundedLatitude}-${roundedLongitude}`;
+    return `startpage-weather-v2-${roundedLatitude}-${roundedLongitude}`;
 }
 
 function getCachedWeather(cacheKey, allowExpired = false) {
@@ -692,20 +706,36 @@ function formatForecastDay(dateString, index) {
     }).format(date);
 }
 
-function formatFrostDay(dateString, index) {
-    if (index === 0) {
+/*
+ * Overnight lows usually land before dawn, so an hour before noon belongs
+ * to the night that began on the previous evening.
+ */
+function formatFrostNight(lowTime, currentTime) {
+    const lowHour = Number(lowTime.slice(11, 13));
+    const nightDate = createLocalDate(lowTime.slice(0, 10));
+
+    if (lowHour < 12) {
+        nightDate.setDate(nightDate.getDate() - 1);
+    }
+
+    const today = createLocalDate((currentTime || lowTime).slice(0, 10));
+    const dayOffset = Math.round((nightDate - today) / 86400000);
+
+    if (dayOffset < 0) {
+        return "this morning";
+    }
+
+    if (dayOffset === 0) {
         return "tonight";
     }
 
-    if (index === 1) {
+    if (dayOffset === 1) {
         return "tomorrow night";
     }
 
-    const date = createLocalDate(dateString);
-
     const weekday = new Intl.DateTimeFormat("en-US", {
         weekday: "long"
-    }).format(date);
+    }).format(nightDate);
 
     return `${weekday} night`;
 }

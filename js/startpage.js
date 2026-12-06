@@ -152,37 +152,4 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-
-    /* ======================================================================
-       FLYOUT ACCESSIBILITY STATE
-       ====================================================================== */
-
-    const linkGroups = document.querySelectorAll(".link-group");
-
-    linkGroups.forEach(function (group) {
-        const button = group.querySelector(".link-group-button");
-
-        if (!button) {
-            return;
-        }
-
-        group.addEventListener("mouseenter", function () {
-            button.setAttribute("aria-expanded", "true");
-        });
-
-        group.addEventListener("mouseleave", function () {
-            button.setAttribute("aria-expanded", "false");
-        });
-
-        group.addEventListener("focusin", function () {
-            button.setAttribute("aria-expanded", "true");
-        });
-
-        group.addEventListener("focusout", function (event) {
-            if (!group.contains(event.relatedTarget)) {
-                button.setAttribute("aria-expanded", "false");
-            }
-        });
-    });
-
 });

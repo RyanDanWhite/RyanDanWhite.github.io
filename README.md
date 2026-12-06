@@ -1,45 +1,54 @@
 # RyanDanWhite.github.io
 
-Personal browser start page, hosted on GitHub Pages.
+Ryan White's homepage, hosted on GitHub Pages and meant to be set as the browser home page on any device.
 
-A dark, dependency-free home page with grouped quick links, search, live Toledo weather with a garden frost-risk check, a browser fingerprint mirror, a few everyday utilities, and a hidden Easter egg.
+A dark, dependency-free page in three parts, top to bottom:
 
-## Features
+1. **Start:** one search box (Google or Wikipedia), the RDWNET home-network link, bookmark groups, the clock, and live Toledo weather with a garden frost-risk check.
+2. **Projects:** a card for each project, with status, what it is and what it's built with.
+3. **Fun:** unit converter, subnet / CIDR calculator, scratchpad, and the Fingerprint Mirror.
 
-- Grouped quick-link flyouts (hover or keyboard focus; on phones they open below the category)
-- Google and Wikipedia quick search
-- Scratchpad that persists in `localStorage`, with Copy
-- Live clock with **Copy ISO Date** and **Copy ISO Date/Time** (local time with UTC offset)
-- Weather panel: current conditions, 5-day forecast, official NWS alerts, calculated frost risk, optional "Use my location"
-- Fingerprint Mirror: shows what the browser and network reveal to any website
-- Unit converter (data, temperature, length, weight, volume, speed)
-- Subnet / CIDR calculator
-- Breakout Easter egg
+Plus a hidden Easter egg.
+
+## Updating the page
+
+Most changes are a data edit, no HTML needed:
+
+| To change | Edit |
+|---|---|
+| Bookmarks and the home-network link | `data/links.js` |
+| Project cards | `data/projects.js` (set `hidden: true` to keep a draft off the page) |
+
+**This site is public.** Never put internal IP addresses, internal hostnames (other than the one home portal), tokens, account details, family details, or anything from a private repo that isn't meant to be shared in these files.
+
+## Home network
+
+The RDWNET card links to the home dashboard. RDWNET only answers on home Wi-Fi or over Tailscale and signs people in itself, so on a device that is neither, the link won't load. That is by design (RDWNET keeps exposure minimal); this static page cannot authenticate anyone.
+
+## On someone else's device
+
+The scratchpad and weather cache are stored in that browser's `localStorage`. The footer's **Clear this site's saved data** button removes them.
 
 ## Project Structure
 
 ```text
 RyanDanWhite.github.io/
-├── index.html            Page structure and all panels
+├── index.html            Page structure: Start, Projects, Fun
 ├── README.md
+├── data/
+│   ├── links.js          Bookmarks and the home-network link
+│   └── projects.js       Project cards
 ├── style/
 │   └── startpage.css     Dark theme, layout, panel and game styling
 └── js/
-    ├── startpage.js      Clock, ISO copy buttons, scratchpad, flyout ARIA state
+    ├── homepage.js       Renders bookmarks and projects; search, date, clear data
+    ├── startpage.js      Clock, ISO copy buttons, scratchpad
     ├── weather.js        Weather, alerts, frost risk, location, caching
     ├── fingerprint.js    Fingerprint Mirror
     ├── units.js          Unit converter
     ├── subnet.js         Subnet / CIDR calculator
     └── breakout.js       Breakout Easter egg
 ```
-
-## Quick Links
-
-Links are grouped into flyouts in `index.html`:
-
-About Ryan White · Mail, Calendar & Tasks · Dev · Linux & Homelab · Tools · Privacy · Garden & Weather · Money & Markets · Life
-
-To add or change a link, edit the matching `.link-group` block.
 
 ## Weather
 

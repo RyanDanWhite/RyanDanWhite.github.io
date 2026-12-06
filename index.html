@@ -4,1098 +4,918 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ryan White's homepage: bookmarks, projects and a few toys.">
+    <meta name="theme-color" content="#121212">
     <link rel="stylesheet" href="style/startpage.css">
-    <title>RDWNET (github page)</title>
-
+    <title>Ryan White</title>
 </head>
 
 <body>
 
     <main id="page">
 
-
         <!-- ==================================================
-             LEFT COLUMN
-             Navigation + Scratchpad
+             TOP BAR
+             Name, clock and date
              ================================================== -->
 
-        <section id="left-column">
+        <header id="topbar">
+            <div class="topbar-name">
+                <h1>Ryan White</h1>
+                <nav class="topbar-nav" aria-label="Sections">
+                    <a href="#start">Start</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#fun">Fun</a>
+                </nav>
+            </div>
 
-
-            <!-- Navigation / Flyout Links -->
-
-            <nav id="quick-links" aria-label="Quick links">
-
-
-                <!-- About Ryan White -->
-
-                <div class="link-group">
-
-                    <button
-                        class="link-group-button"
-                        type="button"
-                        aria-expanded="false"
-                    >
-                        About Ryan White
-                    </button>
-
-                    <div class="link-flyout">
-
-                        <a
-                            href="https://www.facebook.com/ryan.white.77128261/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Facebook
-                        </a>
-
-                        <a
-                            href="https://www.linkedin.com/in/ryan-white-7a90b181/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            LinkedIn
-                        </a>
-
-                    </div>
-
+            <section id="clock-panel" aria-label="Current time">
+                <div id="clock"></div>
+                <div id="clock-date"></div>
+                <div class="clock-actions">
+                    <button id="clock-copy-date" type="button">Copy ISO Date</button>
+                    <button id="clock-copy-datetime" type="button">Copy ISO Date/Time</button>
                 </div>
-
-
-                <!-- Mail, Calendar & Tasks -->
-
-                <div class="link-group">
-
-                    <button
-                        class="link-group-button"
-                        type="button"
-                        aria-expanded="false"
-                    >
-                        Mail, Calendar & Tasks
-                    </button>
-
-                    <div class="link-flyout">
-
-                        <a
-                            href="https://mail.google.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Gmail
-                        </a>
-
-                        <a
-                            href="https://calendar.google.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Google Calendar
-                        </a>
-
-                        <a
-                            href="https://tasks.google.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Google Tasks
-                        </a>
-
-                        <a
-                            href="https://todoist.com/app/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Todoist
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-<!-- Dev -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Dev</button>
-    <div class="link-flyout">
-        <a href="https://github.com/RyanDanWhite" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://gist.github.com/" target="_blank" rel="noopener noreferrer">Gist</a>
-        <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Colab</a>
-        <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
-        <a href="https://www.cloudflare.com/products/registrar/" target="_blank" rel="noopener noreferrer">Cloudflare Registrar</a>
-        <a href="https://devdocs.io/" target="_blank" rel="noopener noreferrer">DevDocs</a>
-        <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">MDN</a>
-    </div>
-</div>
-
-<!-- Linux & Homelab -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Linux & Homelab</button>
-    <div class="link-flyout">
-        <a href="https://wiki.archlinux.org/" target="_blank" rel="noopener noreferrer">Arch Wiki</a>
-        <a href="https://selfh.st/apps/" target="_blank" rel="noopener noreferrer">Self-Hosted Apps</a>
-        <a href="https://hub.docker.com/" target="_blank" rel="noopener noreferrer">Docker Hub</a>
-        <a href="https://www.servethehome.com/" target="_blank" rel="noopener noreferrer">ServeTheHome</a>
-        <a href="https://grapheneos.org/" target="_blank" rel="noopener noreferrer">GrapheneOS</a>
-    </div>
-</div>
- 
-<!-- Tools -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Tools</button>
-    <div class="link-flyout">
-        <a href="https://regex101.com/" target="_blank" rel="noopener noreferrer">regex101</a>
-        <a href="https://crontab.guru/" target="_blank" rel="noopener noreferrer">crontab.guru</a>
-        <a href="https://explainshell.com/" target="_blank" rel="noopener noreferrer">explainshell</a>
-        <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener noreferrer">CyberChef</a>
-        <a href="https://squoosh.app/" target="_blank" rel="noopener noreferrer">Squoosh</a>
-        <a href="https://caniuse.com/" target="_blank" rel="noopener noreferrer">Can I Use</a>
-        <a href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer">Excalidraw</a>
-        <a href="https://help.obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian Help</a>
-    </div>
-</div>
- 
-<!-- Privacy -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Privacy</button>
-    <div class="link-flyout">
-        <a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener noreferrer">Cover Your Tracks</a>
-        <a href="https://www.privacyguides.org/" target="_blank" rel="noopener noreferrer">Privacy Guides</a>
-        <a href="https://ssd.eff.org/" target="_blank" rel="noopener noreferrer">Surveillance Self-Defense</a>
-        <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a>
-    </div>
-</div>
- 
-<!-- Garden & Weather -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Garden & Weather</button>
-    <div class="link-flyout">
-        <a href="https://www.weather.gov/cle/" target="_blank" rel="noopener noreferrer">NWS Cleveland</a>
-        <a href="https://planthardiness.ars.usda.gov/" target="_blank" rel="noopener noreferrer">USDA Hardiness Zones</a>
-        <a href="https://extension.osu.edu/" target="_blank" rel="noopener noreferrer">OSU Extension</a>
-        <a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer">Windy</a>
-    </div>
-</div>
- 
-<!-- Money & Markets -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Money & Markets</button>
-    <div class="link-flyout">
-        <a href="https://investor.vanguard.com/" target="_blank" rel="noopener noreferrer">Vanguard</a>
-        <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>
-        <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer">FRED</a>
-        <a href="https://www.sec.gov/edgar" target="_blank" rel="noopener noreferrer">SEC EDGAR</a>
-    </div>
-</div>
- 
-<!-- Life -->
-<div class="link-group">
-    <button class="link-group-button" type="button" aria-expanded="false">Life</button>
-    <div class="link-flyout">
-        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Maps</a>
-        <a href="https://www.amazon.com/" target="_blank" rel="noopener noreferrer">Amazon</a>
-        <a href="https://www.walmart.com/" target="_blank" rel="noopener noreferrer">Walmart</a>
-    </div>
-</div>
-
-            </nav>
-
-
-            <!-- Scratchpad -->
-
-            <section id="scratchpad-panel">
-
-                <div class="panel-header">
-
-                    <h2>Scratchpad</h2>
-
-                    <button
-                        id="scratchpad-copy"
-                        type="button"
-                    >
-                        Copy
-                    </button>
-
-                </div>
-
-                <textarea
-                    id="scratchpad"
-                    placeholder="Quick notes..."
-                    aria-label="Scratchpad"
-                ></textarea>
-
             </section>
+        </header>
 
+
+        <!-- ==================================================
+             START
+             Search, home network, bookmarks, weather
+             ================================================== -->
+
+        <section id="start" aria-label="Start">
+
+            <form id="search" action="https://www.google.com/search" method="get" target="_blank" role="search">
+                <input
+                    id="search-input"
+                    type="search"
+                    name="q"
+                    placeholder="Search..."
+                    aria-label="Search"
+                    autocomplete="off"
+                >
+                <button type="submit" data-engine="google">Google</button>
+                <button type="submit" data-engine="wikipedia">Wikipedia</button>
+            </form>
+
+            <div class="start-grid">
+
+                <div id="bookmarks">
+                    <!-- Filled from data/links.js by js/homepage.js -->
+                    <a id="home-network" class="home-network" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                        <span class="home-network-title"></span>
+                        <span class="home-network-note"></span>
+                    </a>
+                    <div id="link-groups" class="link-groups"></div>
+                </div>
+
+                <aside id="quick-info" aria-label="Quick information">
+                    <!-- Weather -->
+                    <section
+                        id="weather-panel"
+                        aria-label="Weather"
+                    >
+                        <div class="weather-header">
+                            <h2>Weather</h2>
+                            <span id="weather-location">Toledo, OH</span>
+                        </div>
+
+                        <!-- Current Conditions -->
+                        <div class="weather-current">
+                            <div class="weather-current-main">
+                                <span id="weather-current-temp">--°</span>
+                                <span id="weather-current-condition">
+                                    Loading...
+                                </span>
+                            </div>
+
+                            <div
+                                id="weather-current-details"
+                                class="weather-current-details"
+                            ></div>
+                        </div>
+
+                        <!-- Official Weather Alerts -->
+                        <div
+                            id="weather-alerts"
+                            aria-live="polite"
+                        ></div>
+
+                        <!-- Calculated Garden Frost Risk -->
+                        <div
+                            id="weather-frost-risk"
+                            aria-live="polite"
+                        ></div>
+
+                        <!-- Five-Day Forecast -->
+                        <div
+                            id="weather-forecast"
+                            class="weather-forecast"
+                            aria-label="Five-day forecast"
+                        ></div>
+
+                        <!-- Weather Actions -->
+                        <div class="weather-actions">
+                            <a
+                                id="weather-map-link"
+                                href="https://www.windy.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Live Weather Map ↗
+                            </a>
+
+                            <button
+                                id="weather-use-location"
+                                type="button"
+                            >
+                                Use my location
+                            </button>
+                        </div>
+
+                        <!-- Loading / Error Status -->
+                        <div
+                            id="weather-status"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </section>
+                </aside>
+
+            </div>
 
         </section>
 
 
         <!-- ==================================================
-             RIGHT COLUMN
-             Search + Clock
+             PROJECTS
+             Filled from data/projects.js by js/homepage.js
              ================================================== -->
 
-        <aside id="right-column">
+        <section id="projects" aria-labelledby="projects-heading">
+            <h2 id="projects-heading" class="section-heading">Projects</h2>
+            <div id="project-grid" class="project-grid"></div>
+        </section>
 
 
-            <!-- Google Quick Search -->
+        <!-- ==================================================
+             FUN
+             Tools and toys
+             ================================================== -->
 
-            <section class="search-panel">
+        <section id="fun" aria-labelledby="fun-heading">
+            <h2 id="fun-heading" class="section-heading">Fun</h2>
 
-                <h2>Google</h2>
+            <div class="fun-grid">
 
-                <form
-                    action="https://www.google.com/search"
-                    method="get"
-                    target="_blank"
+                <!-- Unit Converter -->
+                <section
+                    id="unit-converter"
+                    class="utility-panel"
+                    aria-label="Unit Converter"
                 >
+                    <h3>Unit Converter</h3>
 
-                    <input
-                        type="search"
-                        name="q"
-                        placeholder="Search Google..."
-                        aria-label="Search Google"
-                        autocomplete="off"
-                    >
+                    <select
+                        id="unit-category"
+                        aria-label="Conversion category"
+                    ></select>
 
-                    <button type="submit">
-                        Go
-                    </button>
+                    <div class="unit-conversion-row">
+                        <input
+                            id="unit-value-a"
+                            type="number"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Value"
+                            aria-label="First value"
+                        >
 
-                </form>
+                        <select
+                            id="unit-a"
+                            aria-label="First unit"
+                        ></select>
+                    </div>
 
-            </section>
+                    <div class="unit-equals">=</div>
 
-            <!-- Wikipedia Quick Search -->
-            <section class="search-panel">
-                <h2>Wikipedia</h2>
+                    <div class="unit-conversion-row">
+                        <input
+                            id="unit-value-b"
+                            type="number"
+                            step="any"
+                            inputmode="decimal"
+                            placeholder="Value"
+                            aria-label="Second value"
+                        >
 
-                <form
-                    action="https://en.wikipedia.org/w/index.php"
-                    method="get"
-                    target="_blank"
+                        <select
+                            id="unit-b"
+                            aria-label="Second unit"
+                        ></select>
+                    </div>
+                </section>
+
+                <!-- Subnet / CIDR Calculator -->
+                <section
+                    id="subnet-calculator"
+                    class="utility-panel"
+                    aria-label="Subnet and CIDR Calculator"
                 >
-                    <input
-                        type="search"
-                        name="search"
-                        placeholder="Search Wikipedia..."
-                        aria-label="Search Wikipedia"
-                        autocomplete="off"
-                    >
+                    <h3>Subnet / CIDR Calculator</h3>
 
-                    <button type="submit">
-                        Go
-                    </button>
-                </form>
-            </section>
+                    <div class="subnet-grid">
 
-<!-- Weather -->
-<section
-    id="weather-panel"
-    aria-label="Weather"
->
-    <div class="weather-header">
-        <h2>Weather</h2>
-        <span id="weather-location">Toledo, OH</span>
-    </div>
+                        <label for="subnet-ip">
+                            IP Address
+                        </label>
 
-    <!-- Current Conditions -->
-    <div class="weather-current">
-        <div class="weather-current-main">
-            <span id="weather-current-temp">--°</span>
-            <span id="weather-current-condition">
-                Loading...
-            </span>
-        </div>
+                        <input
+                            id="subnet-ip"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="192.168.1.100"
+                            autocomplete="off"
+                        >
 
-        <div
-            id="weather-current-details"
-            class="weather-current-details"
-        ></div>
-    </div>
 
-    <!-- Official Weather Alerts -->
-    <div
-        id="weather-alerts"
-        aria-live="polite"
-    ></div>
+                        <label for="subnet-cidr">
+                            CIDR
+                        </label>
 
-    <!-- Calculated Garden Frost Risk -->
-    <div
-        id="weather-frost-risk"
-        aria-live="polite"
-    ></div>
+                        <input
+                            id="subnet-cidr"
+                            type="text"
+                            inputmode="numeric"
+                            placeholder="/24"
+                            autocomplete="off"
+                        >
 
-    <!-- Five-Day Forecast -->
-    <div
-        id="weather-forecast"
-        class="weather-forecast"
-        aria-label="Five-day forecast"
-    ></div>
 
-    <!-- Weather Actions -->
-    <div class="weather-actions">
-        <a
-            id="weather-map-link"
-            href="https://www.windy.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Live Weather Map ↗
-        </a>
+                        <label for="subnet-mask">
+                            Subnet Mask
+                        </label>
 
-        <button
-            id="weather-use-location"
-            type="button"
-        >
-            Use my location
-        </button>
-    </div>
+                        <input
+                            id="subnet-mask"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="255.255.255.0"
+                            autocomplete="off"
+                        >
 
-    <!-- Loading / Error Status -->
-    <div
-        id="weather-status"
-        role="status"
-        aria-live="polite"
-    ></div>
-</section>
 
-<!-- Fingerprint Mirror -->
-<section
-    id="fingerprint-panel"
-    aria-label="Fingerprint Mirror"
->
-    <div class="fingerprint-header">
-        <h2>Fingerprint Mirror</h2>
-    </div>
+                        <label for="subnet-gateway">
+                            Gateway
+                        </label>
 
-    <div id="fingerprint-content">
-        <p class="fingerprint-notice">
-            This information is visible to this website through your browser
-            and an automatic public network lookup. Some values may be limited
-            or withheld by your browser.
-        </p>
+                        <input
+                            id="subnet-gateway"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="192.168.1.1"
+                            autocomplete="off"
+                        >
 
-        <div
-            id="fingerprint-list"
-            class="fingerprint-list"
-        >
-            <!-- Device -->
-            <div class="fingerprint-group">
-                <h3 class="fingerprint-group-heading">
-                    Device
-                </h3>
 
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Device type
+                        <label for="subnet-network">
+                            Network
+                        </label>
+
+                        <div class="subnet-result-row">
+                            <input
+                                id="subnet-network"
+                                type="text"
+                                inputmode="decimal"
+                                placeholder="Network address"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="button"
+                                data-copy-target="subnet-network"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+
+                        <label for="subnet-first">
+                            First Usable
+                        </label>
+
+                        <div class="subnet-result-row">
+                            <input
+                                id="subnet-first"
+                                type="text"
+                                inputmode="decimal"
+                                placeholder="First usable IP"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="button"
+                                data-copy-target="subnet-first"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+
+                        <label for="subnet-last">
+                            Last Usable
+                        </label>
+
+                        <div class="subnet-result-row">
+                            <input
+                                id="subnet-last"
+                                type="text"
+                                inputmode="decimal"
+                                placeholder="Last usable IP"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="button"
+                                data-copy-target="subnet-last"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+
+                        <label for="subnet-broadcast">
+                            Broadcast
+                        </label>
+
+                        <div class="subnet-result-row">
+                            <input
+                                id="subnet-broadcast"
+                                type="text"
+                                inputmode="decimal"
+                                placeholder="Broadcast address"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="button"
+                                data-copy-target="subnet-broadcast"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+
+                        <label for="subnet-total">
+                            Total Addresses
+                        </label>
+
+                        <input
+                            id="subnet-total"
+                            type="text"
+                            readonly
+                            aria-label="Total addresses"
+                        >
+
+
+                        <label for="subnet-usable">
+                            Usable Addresses
+                        </label>
+
+                        <input
+                            id="subnet-usable"
+                            type="text"
+                            readonly
+                            aria-label="Usable addresses"
+                        >
+
                     </div>
+
+                    <div class="subnet-actions">
+                        <button
+                            id="subnet-clear"
+                            type="button"
+                        >
+                            Clear
+                        </button>
+                    </div>
+
                     <div
-                        id="fingerprint-deviceType"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
+                        id="subnet-status"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
 
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Operating system
-                    </div>
-                    <div
-                        id="fingerprint-operatingSystem"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
+                </section>
 
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        OS version
+                <!-- Scratchpad -->
+                <section id="scratchpad-panel" class="utility-panel">
+                    <div class="panel-header">
+                        <h3>Scratchpad</h3>
+                        <button id="scratchpad-copy" type="button">Copy</button>
                     </div>
-                    <div
-                        id="fingerprint-osVersion"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
+                    <textarea
+                        id="scratchpad"
+                        placeholder="Quick notes... (saved in this browser only)"
+                        aria-label="Scratchpad"
+                    ></textarea>
+                </section>
 
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Platform
-                    </div>
-                    <div
-                        id="fingerprint-platform"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        CPU architecture
-                    </div>
-                    <div
-                        id="fingerprint-cpuArchitecture"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        CPU bitness
-                    </div>
-                    <div
-                        id="fingerprint-cpuBitness"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Logical processors exposed
-                    </div>
-                    <div
-                        id="fingerprint-logicalProcessors"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Approximate device memory
-                    </div>
-                    <div
-                        id="fingerprint-approximateMemory"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Graphics / GPU
-                    </div>
-                    <div
-                        id="fingerprint-graphics"
-                        class="fingerprint-value fingerprint-value--technical"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-            </div>
-
-            <!-- Browser -->
-            <div class="fingerprint-group">
-                <h3 class="fingerprint-group-heading">
-                    Browser
-                </h3>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Browser
-                    </div>
-                    <div
-                        id="fingerprint-browser"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Browser version
-                    </div>
-                    <div
-                        id="fingerprint-browserVersion"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        User agent
-                    </div>
-                    <div
-                        id="fingerprint-userAgent"
-                        class="fingerprint-value fingerprint-value--technical"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Primary language
-                    </div>
-                    <div
-                        id="fingerprint-primaryLanguage"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Preferred languages
-                    </div>
-                    <div
-                        id="fingerprint-preferredLanguages"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Locale
-                    </div>
-                    <div
-                        id="fingerprint-locale"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Do Not Track
-                    </div>
-                    <div
-                        id="fingerprint-doNotTrack"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Global Privacy Control
-                    </div>
-                    <div
-                        id="fingerprint-globalPrivacyControl"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-            </div>
-
-            <!-- Display -->
-            <div class="fingerprint-group">
-                <h3 class="fingerprint-group-heading">
-                    Display
-                </h3>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Screen resolution
-                    </div>
-                    <div
-                        id="fingerprint-screenResolution"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Available screen area
-                    </div>
-                    <div
-                        id="fingerprint-availableScreenArea"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-            </div>
-
-            <!-- Location and time -->
-            <div class="fingerprint-group">
-                <h3 class="fingerprint-group-heading">
-                    Location and time
-                </h3>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Time zone
-                    </div>
-                    <div
-                        id="fingerprint-timeZone"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        UTC offset
-                    </div>
-                    <div
-                        id="fingerprint-utcOffset"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Approximate city
-                    </div>
-                    <div
-                        id="fingerprint-approximateCity"
-                        class="fingerprint-value"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Region
-                    </div>
-                    <div
-                        id="fingerprint-region"
-                        class="fingerprint-value"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Country
-                    </div>
-                    <div
-                        id="fingerprint-country"
-                        class="fingerprint-value"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-            </div>
-
-            <!-- Network -->
-            <div class="fingerprint-group">
-                <h3 class="fingerprint-group-heading">
-                    Network
-                </h3>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Online status
-                    </div>
-                    <div
-                        id="fingerprint-onlineStatus"
-                        class="fingerprint-value"
-                    >
-                        Unknown
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Public IP
-                    </div>
-                    <div
-                        id="fingerprint-publicIp"
-                        class="fingerprint-value fingerprint-value--technical"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        ISP
-                    </div>
-                    <div
-                        id="fingerprint-isp"
-                        class="fingerprint-value"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        ASN
-                    </div>
-                    <div
-                        id="fingerprint-asn"
-                        class="fingerprint-value fingerprint-value--technical"
-                    >
-                        Looking up...
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Effective connection type
-                    </div>
-                    <div
-                        id="fingerprint-effectiveConnectionType"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Estimated downlink
-                    </div>
-                    <div
-                        id="fingerprint-estimatedDownlink"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Estimated round-trip time
-                    </div>
-                    <div
-                        id="fingerprint-estimatedRoundTripTime"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-
-                <div class="fingerprint-row">
-                    <div class="fingerprint-label">
-                        Data Saver
-                    </div>
-                    <div
-                        id="fingerprint-dataSaver"
-                        class="fingerprint-value"
-                    >
-                        Not exposed by browser
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Actions -->
-        <div class="fingerprint-actions">
-            <button
-                id="fingerprint-rescan"
-                type="button"
-            >
-                Rescan
-            </button>
-
-            <button
-                id="fingerprint-copy"
-                type="button"
-            >
-                Copy as JSON
-            </button>
-        </div>
-
-        <div
-            id="fingerprint-status"
-            class="fingerprint-status"
-            role="status"
-            aria-live="polite"
-        ></div>
-    </div>
-
-
-</section>
-
-            <!-- Clock --> 
-             <section id="clock-panel" aria-label="Current time"> 
-                <div id="clock" aria-label="Current time" ></div> 
-                <div class="clock-actions"> 
-                    <button id="clock-copy-date" type="button" > Copy ISO Date </button> 
-                    <button id="clock-copy-datetime" type="button" > Copy ISO Date/Time </button> 
-                </div> 
-            </section>
-
-        </aside>
-
-<!-- ==================================================
-     UTILITIES
-     Unit Converter + Subnet Calculator
-================================================== -->
-
-<section id="utilities" aria-label="Utilities">
-    <div class="utilities-header">
-        <h2>Utilities</h2>
-    </div>
-
-    <div class="utilities-grid">
-
-        <!-- Unit Converter -->
-        <section
-            id="unit-converter"
-            class="utility-panel"
-            aria-label="Unit Converter"
-        >
-            <h3>Unit Converter</h3>
-
-            <select
-                id="unit-category"
-                aria-label="Conversion category"
-            ></select>
-
-            <div class="unit-conversion-row">
-                <input
-                    id="unit-value-a"
-                    type="number"
-                    step="any"
-                    inputmode="decimal"
-                    placeholder="Value"
-                    aria-label="First value"
+                <!-- Fingerprint Mirror -->
+                <section
+                    id="fingerprint-panel"
+                    class="utility-panel utility-panel--wide"
+                    aria-label="Fingerprint Mirror"
                 >
+                    <details id="fingerprint-details" open>
+                    <summary class="fingerprint-header">
+                        <h3>Fingerprint Mirror</h3>
+                        <span class="fingerprint-hint">What any website can see about you</span>
+                    </summary>
 
-                <select
-                    id="unit-a"
-                    aria-label="First unit"
-                ></select>
-            </div>
+                    <div id="fingerprint-content">
+                        <p class="fingerprint-notice">
+                            This information is visible to this website through your browser
+                            and an automatic public network lookup. Some values may be limited
+                            or withheld by your browser.
+                        </p>
 
-            <div class="unit-equals">=</div>
+                        <div
+                            id="fingerprint-list"
+                            class="fingerprint-list"
+                        >
+                            <!-- Device -->
+                            <div class="fingerprint-group">
+                                <h3 class="fingerprint-group-heading">
+                                    Device
+                                </h3>
 
-            <div class="unit-conversion-row">
-                <input
-                    id="unit-value-b"
-                    type="number"
-                    step="any"
-                    inputmode="decimal"
-                    placeholder="Value"
-                    aria-label="Second value"
-                >
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Device type
+                                    </div>
+                                    <div
+                                        id="fingerprint-deviceType"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
 
-                <select
-                    id="unit-b"
-                    aria-label="Second unit"
-                ></select>
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Operating system
+                                    </div>
+                                    <div
+                                        id="fingerprint-operatingSystem"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        OS version
+                                    </div>
+                                    <div
+                                        id="fingerprint-osVersion"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Platform
+                                    </div>
+                                    <div
+                                        id="fingerprint-platform"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        CPU architecture
+                                    </div>
+                                    <div
+                                        id="fingerprint-cpuArchitecture"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        CPU bitness
+                                    </div>
+                                    <div
+                                        id="fingerprint-cpuBitness"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Logical processors exposed
+                                    </div>
+                                    <div
+                                        id="fingerprint-logicalProcessors"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Approximate device memory
+                                    </div>
+                                    <div
+                                        id="fingerprint-approximateMemory"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Graphics / GPU
+                                    </div>
+                                    <div
+                                        id="fingerprint-graphics"
+                                        class="fingerprint-value fingerprint-value--technical"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Browser -->
+                            <div class="fingerprint-group">
+                                <h3 class="fingerprint-group-heading">
+                                    Browser
+                                </h3>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Browser
+                                    </div>
+                                    <div
+                                        id="fingerprint-browser"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Browser version
+                                    </div>
+                                    <div
+                                        id="fingerprint-browserVersion"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        User agent
+                                    </div>
+                                    <div
+                                        id="fingerprint-userAgent"
+                                        class="fingerprint-value fingerprint-value--technical"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Primary language
+                                    </div>
+                                    <div
+                                        id="fingerprint-primaryLanguage"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Preferred languages
+                                    </div>
+                                    <div
+                                        id="fingerprint-preferredLanguages"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Locale
+                                    </div>
+                                    <div
+                                        id="fingerprint-locale"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Do Not Track
+                                    </div>
+                                    <div
+                                        id="fingerprint-doNotTrack"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Global Privacy Control
+                                    </div>
+                                    <div
+                                        id="fingerprint-globalPrivacyControl"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Display -->
+                            <div class="fingerprint-group">
+                                <h3 class="fingerprint-group-heading">
+                                    Display
+                                </h3>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Screen resolution
+                                    </div>
+                                    <div
+                                        id="fingerprint-screenResolution"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Available screen area
+                                    </div>
+                                    <div
+                                        id="fingerprint-availableScreenArea"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Location and time -->
+                            <div class="fingerprint-group">
+                                <h3 class="fingerprint-group-heading">
+                                    Location and time
+                                </h3>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Time zone
+                                    </div>
+                                    <div
+                                        id="fingerprint-timeZone"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        UTC offset
+                                    </div>
+                                    <div
+                                        id="fingerprint-utcOffset"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Approximate city
+                                    </div>
+                                    <div
+                                        id="fingerprint-approximateCity"
+                                        class="fingerprint-value"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Region
+                                    </div>
+                                    <div
+                                        id="fingerprint-region"
+                                        class="fingerprint-value"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Country
+                                    </div>
+                                    <div
+                                        id="fingerprint-country"
+                                        class="fingerprint-value"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Network -->
+                            <div class="fingerprint-group">
+                                <h3 class="fingerprint-group-heading">
+                                    Network
+                                </h3>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Online status
+                                    </div>
+                                    <div
+                                        id="fingerprint-onlineStatus"
+                                        class="fingerprint-value"
+                                    >
+                                        Unknown
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Public IP
+                                    </div>
+                                    <div
+                                        id="fingerprint-publicIp"
+                                        class="fingerprint-value fingerprint-value--technical"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        ISP
+                                    </div>
+                                    <div
+                                        id="fingerprint-isp"
+                                        class="fingerprint-value"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        ASN
+                                    </div>
+                                    <div
+                                        id="fingerprint-asn"
+                                        class="fingerprint-value fingerprint-value--technical"
+                                    >
+                                        Looking up...
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Effective connection type
+                                    </div>
+                                    <div
+                                        id="fingerprint-effectiveConnectionType"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Estimated downlink
+                                    </div>
+                                    <div
+                                        id="fingerprint-estimatedDownlink"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Estimated round-trip time
+                                    </div>
+                                    <div
+                                        id="fingerprint-estimatedRoundTripTime"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+
+                                <div class="fingerprint-row">
+                                    <div class="fingerprint-label">
+                                        Data Saver
+                                    </div>
+                                    <div
+                                        id="fingerprint-dataSaver"
+                                        class="fingerprint-value"
+                                    >
+                                        Not exposed by browser
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="fingerprint-actions">
+                            <button
+                                id="fingerprint-rescan"
+                                type="button"
+                            >
+                                Rescan
+                            </button>
+
+                            <button
+                                id="fingerprint-copy"
+                                type="button"
+                            >
+                                Copy as JSON
+                            </button>
+                        </div>
+
+                        <div
+                            id="fingerprint-status"
+                            class="fingerprint-status"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+                    </div>
+                    </details>
+
+
+                </section>
+
             </div>
         </section>
 
 
-        <!-- Subnet / CIDR Calculator -->
-        <section
-            id="subnet-calculator"
-            class="utility-panel"
-            aria-label="Subnet and CIDR Calculator"
-        >
-            <h3>Subnet / CIDR Calculator</h3>
+        <!-- ==================================================
+             FOOTER
+             ================================================== -->
 
-            <div class="subnet-grid">
-
-                <label for="subnet-ip">
-                    IP Address
-                </label>
-
-                <input
-                    id="subnet-ip"
-                    type="text"
-                    inputmode="decimal"
-                    placeholder="192.168.1.100"
-                    autocomplete="off"
-                >
-
-
-                <label for="subnet-cidr">
-                    CIDR
-                </label>
-
-                <input
-                    id="subnet-cidr"
-                    type="text"
-                    inputmode="numeric"
-                    placeholder="/24"
-                    autocomplete="off"
-                >
-
-
-                <label for="subnet-mask">
-                    Subnet Mask
-                </label>
-
-                <input
-                    id="subnet-mask"
-                    type="text"
-                    inputmode="decimal"
-                    placeholder="255.255.255.0"
-                    autocomplete="off"
-                >
-
-
-                <label for="subnet-gateway">
-                    Gateway
-                </label>
-
-                <input
-                    id="subnet-gateway"
-                    type="text"
-                    inputmode="decimal"
-                    placeholder="192.168.1.1"
-                    autocomplete="off"
-                >
-
-
-                <label for="subnet-network">
-                    Network
-                </label>
-
-                <div class="subnet-result-row">
-                    <input
-                        id="subnet-network"
-                        type="text"
-                        inputmode="decimal"
-                        placeholder="Network address"
-                        autocomplete="off"
-                    >
-
-                    <button
-                        type="button"
-                        data-copy-target="subnet-network"
-                    >
-                        Copy
-                    </button>
-                </div>
-
-
-                <label for="subnet-first">
-                    First Usable
-                </label>
-
-                <div class="subnet-result-row">
-                    <input
-                        id="subnet-first"
-                        type="text"
-                        inputmode="decimal"
-                        placeholder="First usable IP"
-                        autocomplete="off"
-                    >
-
-                    <button
-                        type="button"
-                        data-copy-target="subnet-first"
-                    >
-                        Copy
-                    </button>
-                </div>
-
-
-                <label for="subnet-last">
-                    Last Usable
-                </label>
-
-                <div class="subnet-result-row">
-                    <input
-                        id="subnet-last"
-                        type="text"
-                        inputmode="decimal"
-                        placeholder="Last usable IP"
-                        autocomplete="off"
-                    >
-
-                    <button
-                        type="button"
-                        data-copy-target="subnet-last"
-                    >
-                        Copy
-                    </button>
-                </div>
-
-
-                <label for="subnet-broadcast">
-                    Broadcast
-                </label>
-
-                <div class="subnet-result-row">
-                    <input
-                        id="subnet-broadcast"
-                        type="text"
-                        inputmode="decimal"
-                        placeholder="Broadcast address"
-                        autocomplete="off"
-                    >
-
-                    <button
-                        type="button"
-                        data-copy-target="subnet-broadcast"
-                    >
-                        Copy
-                    </button>
-                </div>
-
-
-                <label for="subnet-total">
-                    Total Addresses
-                </label>
-
-                <input
-                    id="subnet-total"
-                    type="text"
-                    readonly
-                    aria-label="Total addresses"
-                >
-
-
-                <label for="subnet-usable">
-                    Usable Addresses
-                </label>
-
-                <input
-                    id="subnet-usable"
-                    type="text"
-                    readonly
-                    aria-label="Usable addresses"
-                >
-
-            </div>
-
-            <div class="subnet-actions">
-                <button
-                    id="subnet-clear"
-                    type="button"
-                >
-                    Clear
-                </button>
-            </div>
-
-            <div
-                id="subnet-status"
-                role="status"
-                aria-live="polite"
-            ></div>
-
-        </section>
-
-    </div>
-</section>
+        <footer id="site-footer">
+            <p>
+                On someone else's device?
+                <button id="clear-site-data" type="button">Clear this site's saved data</button>
+                <span id="clear-site-data-status" role="status" aria-live="polite"></span>
+            </p>
+        </footer>
 
     </main>
 
+<script src="data/links.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/homepage.js"></script>
 <script src="js/startpage.js"></script>
 <script src="js/breakout.js"></script>
 <script src="js/weather.js"></script>

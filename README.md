@@ -6,7 +6,7 @@ A dark, dependency-free home page with grouped quick links, search, live Toledo 
 
 ## Features
 
-- Grouped quick-link flyouts (hover or keyboard focus)
+- Grouped quick-link flyouts (hover or keyboard focus; on phones they open below the category)
 - Google and Wikipedia quick search
 - Scratchpad that persists in `localStorage`, with Copy
 - Live clock with **Copy ISO Date** and **Copy ISO Date/Time** (local time with UTC offset)
@@ -45,7 +45,7 @@ To add or change a link, edit the matching `.link-group` block.
 
 - **Forecast data:** [Open-Meteo](https://open-meteo.com/) (no API key).
 - **Alerts:** [National Weather Service API](https://www.weather.gov/documentation/services-web-api) active alerts for the current point.
-- **Frost risk:** a garden-oriented warning computed locally whenever a forecast low is at or below 36°F. It is separate from official NWS frost/freeze products.
+- **Frost risk:** a garden-oriented warning computed locally from hourly temperatures, from the current hour onward. When any upcoming hour is at or below 36°F it names the coldest one's night ("tonight", "tomorrow night", "Tuesday night"); a pre-dawn low counts toward the night before. It is separate from official NWS frost/freeze products.
 - **Default location:** Toledo, OH. "Use my location" asks for browser geolocation.
 - **Caching:** results are cached in `localStorage` for 30 minutes.
 - **Map link:** opens Windy centered on the active location.

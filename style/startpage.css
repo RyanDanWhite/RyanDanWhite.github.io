@@ -1084,3 +1084,65 @@ body {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   PAGE LAYOUT - NARROW SCREENS
+   Stack the columns and drop the link flyouts below their category button.
+   ========================================================================== */
+
+@media (max-width: 700px) {
+    #page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+
+        width: calc(100% - 32px);
+        padding: 32px 0;
+    }
+
+    #right-column {
+        padding-top: 32px;
+        padding-left: 0;
+
+        border-top: 1px solid var(--color-border);
+        border-left: 0;
+    }
+
+    #quick-links {
+        margin-top: 0;
+    }
+
+    .link-group {
+        flex-wrap: wrap;
+        min-height: 56px;
+    }
+
+    .link-group-button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .link-flyout {
+        flex-wrap: wrap;
+
+        max-width: none;
+        max-height: 0;
+
+        white-space: normal;
+        transform: none;
+
+        transition:
+            max-height 250ms ease,
+            margin 200ms ease,
+            opacity 150ms ease;
+    }
+
+    .link-group:hover .link-flyout,
+    .link-group:focus-within .link-flyout {
+        max-width: none;
+        max-height: 600px;
+
+        margin: 4px 0 12px 20px;
+
+        transform: none;
+    }
+}

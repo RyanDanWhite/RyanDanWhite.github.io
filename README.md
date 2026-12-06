@@ -29,6 +29,8 @@ Most changes are a data edit, no HTML needed:
 | Bookmarks, the home-network link, the Email button | `data/links.js` |
 | Project cards | `data/projects.js` (set `hidden: true` to keep a draft off the page) |
 
+Refreshing the project cards is a repeatable procedure: follow [docs/REFRESH.md](docs/REFRESH.md), then run `node scripts/check-public.mjs` before committing.
+
 **This site is public.** Never put internal IP addresses, internal hostnames (other than the one home portal), tokens, account details, family details, employer or application names, or anything from a private repo that isn't meant to be shared in these files.
 
 ## Home network
@@ -45,6 +47,10 @@ The scratchpad, weather cache, theme and Workbench pin are stored in that browse
 RyanDanWhite.github.io/
 ├── index.html            Navbar, About, Projects, Utilities, Fun, Workbench drawer
 ├── README.md
+├── docs/
+│   └── REFRESH.md        How to refresh the project cards safely
+├── scripts/
+│   └── check-public.mjs  Card schema + public-safety check (Node 18+, no deps)
 ├── data/
 │   ├── links.js          Bookmarks, home-network link, email
 │   └── projects.js       Project cards

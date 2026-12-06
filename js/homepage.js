@@ -4,7 +4,7 @@
    HOMEPAGE
    File: js/homepage.js
 
-   Renders the bookmarks (data/links.js) and the projects showcase
+   Renders the bookmarks and Email button (data/links.js) and the projects
    (data/projects.js), and wires the search box, the date line and the
    "clear this site's saved data" button.
    ========================================================================== */
@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (groupsContainer && Array.isArray(siteLinks.groups)) {
         siteLinks.groups.forEach(function (group) {
             const box = element("section", "link-group");
-            box.appendChild(element("h2", "link-group-name", group.name));
+            box.appendChild(element("h3", "link-group-name", group.name));
 
             const list = element("div", "link-group-links");
 
@@ -95,6 +95,19 @@ document.addEventListener("DOMContentLoaded", function () {
             box.appendChild(list);
             groupsContainer.appendChild(box);
         });
+    }
+
+
+    /* ======================================================================
+       EMAIL BUTTON
+       ====================================================================== */
+
+    const contact = siteLinks.contact || {};
+    const emailButton = document.getElementById("cta-email");
+
+    if (emailButton && contact.emailUser && contact.emailDomain) {
+        emailButton.href = "mailto:" + contact.emailUser + "@" + contact.emailDomain;
+        emailButton.hidden = false;
     }
 
 
@@ -165,17 +178,6 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!projects.length) {
             projectGrid.appendChild(element("p", "project-empty", "Projects coming soon."));
         }
-    }
-
-
-    /* ======================================================================
-       FINGERPRINT MIRROR: start folded on phones, where it is very long.
-       ====================================================================== */
-
-    const fingerprintDetails = document.getElementById("fingerprint-details");
-
-    if (fingerprintDetails && window.matchMedia("(max-width: 700px)").matches) {
-        fingerprintDetails.open = false;
     }
 
 

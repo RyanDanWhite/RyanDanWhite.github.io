@@ -1286,7 +1286,21 @@
             .getElementById("fingerprint-copy")
             ?.addEventListener("click", copyAsJson);
 
-        runScan();
+        /* The panel starts folded. Scan (including the ipapi.co lookup)
+           only once a visitor opens it, so nobody's IP is sent to a
+           third party just for loading the page. */
+        const details = document.getElementById("fingerprint-details");
+
+        if (details && !details.open) {
+            details.addEventListener("toggle", function onFirstOpen() {
+                if (details.open) {
+                    details.removeEventListener("toggle", onFirstOpen);
+                    runScan();
+                }
+            });
+        } else {
+            runScan();
+        }
     }
 
     if (document.readyState === "loading") {

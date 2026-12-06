@@ -21,7 +21,20 @@
 
 window.SITE_PROJECTS = [
     {
-        name: "RDWNET",
+        name: "CMDB reconciliation pipeline",
+        tagline: "Makes the CMDB match reality.",
+        description:
+            "Reconciles configuration records against what the backup " +
+            "system actually protects, flags every mismatch, and produces " +
+            "clean, reviewable import files so fixes are repeatable " +
+            "instead of hand-edited.",
+        status: "Active",
+        tags: ["PowerShell", "CSV", "CMDB", "Data quality"],
+        links: [],
+        updated: "2026-12-06"
+    },
+    {
+        name: "RDWNET GitOps homelab",
         tagline: "My family's self-hosted home network, kept as code.",
         description:
             "One Proxmox server running the apps in Docker, a Raspberry Pi " +
@@ -29,7 +42,7 @@ window.SITE_PROJECTS = [
             "backup server. Single sign-on for the whole family, remote " +
             "access over Tailscale, and everything rebuildable from the repo.",
         status: "Active",
-        tags: ["Proxmox", "Docker", "Ansible", "OpenTofu", "Tailscale", "Authelia"],
+        tags: ["Proxmox", "OpenTofu", "Ansible", "Docker", "Traefik", "GitOps"],
         highlight:
             "Music moved off Spotify: 6,032 plays of streaming history " +
             "imported into Navidrome.",
@@ -37,7 +50,7 @@ window.SITE_PROJECTS = [
         updated: "2026-12-06"
     },
     {
-        name: "Quant lab",
+        name: "ETF & macro research pipeline",
         tagline: "A nightly research lab for simple investing rules.",
         description:
             "Collects free market and macro data every night and tests " +
@@ -45,7 +58,7 @@ window.SITE_PROJECTS = [
             "diversification) against buy-and-hold, after trading costs. " +
             "A research tool, not advice, and it never places trades.",
         status: "Building",
-        tags: ["Python", "DuckDB", "FRED", "Backtesting"],
+        tags: ["Python", "Yahoo Finance", "FRED", "DuckDB"],
         highlight: "Milestone 1: five rules benchmarked against VTI and 60/40.",
         links: [],
         updated: "2026-12-06"
@@ -76,27 +89,18 @@ window.SITE_PROJECTS = [
         updated: "2026-12-06"
     },
     {
-        name: "This start page",
-        tagline: "The page you're looking at.",
+        name: "This site",
+        tagline: "Portfolio up front, personal start page on demand.",
         description:
-            "A dependency-free homepage: bookmarks for any device, live " +
-            "weather with a garden frost check, a browser fingerprint " +
-            "mirror, a few utilities and one hidden surprise.",
+            "Dependency-free HTML, CSS and JavaScript: a Workbench drawer " +
+            "with my bookmarks, live weather and a frost check, client-side " +
+            "network utilities, a browser fingerprint mirror, light and " +
+            "dark themes, and one hidden surprise.",
         status: "Live",
         tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
         links: [
             ["Source", "https://github.com/RyanDanWhite/RyanDanWhite.github.io"]
         ],
         updated: "2026-12-06"
-    },
-    {
-        name: "CMDB Remediation",
-        tagline: "Details coming soon.",
-        description: "",
-        status: "Active",
-        tags: [],
-        links: [],
-        updated: "2026-12-06",
-        hidden: true    // Until it's de-branded
     }
 ];

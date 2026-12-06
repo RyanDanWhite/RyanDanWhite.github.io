@@ -1,14 +1,24 @@
 # RyanDanWhite.github.io
 
-Ryan White's homepage, hosted on GitHub Pages and meant to be set as the browser home page on any device.
+Ryan White's site, hosted on GitHub Pages: a recruiter-facing portfolio up front, with his personal start-page tools tucked into a drawer.
 
-A dark, dependency-free page in three parts, top to bottom:
+Top to bottom:
 
-1. **Start:** one search box (Google or Wikipedia), the RDWNET home-network link, bookmark groups, the clock, and live Toledo weather with a garden frost-risk check.
-2. **Projects:** a card for each project, with status, what it is and what it's built with.
-3. **Fun:** unit converter, subnet / CIDR calculator, scratchpad, and the Fingerprint Mirror.
+1. **Sticky navbar:** jump links (About · Projects · Utilities · Fun), GitHub and LinkedIn, a light/dark theme toggle, and the **Workbench** button.
+2. **About:** headline, short summary, and LinkedIn / GitHub / Email buttons.
+3. **Projects:** a two-column grid of cards from `data/projects.js`.
+4. **Utilities:** subnet / CIDR calculator and unit converter.
+5. **Fun:** the Fingerprint Mirror, folded until opened.
 
 Plus a hidden Easter egg.
+
+## Workbench
+
+A drawer that slides in from the right with the daily-driver tools: search (Google or Wikipedia), clock with ISO date copy buttons, the RDWNET home link, bookmarks, weather and the scratchpad.
+
+- Open it with the navbar button, `/`, or Ctrl+K (Cmd+K on a Mac). Escape closes it.
+- It's closed by default. **Pin open on this device** keeps it open on load in that browser only (saved in `localStorage`).
+- On screens 1280 px and wider the page shifts left to make room; on smaller screens it overlays the page.
 
 ## Updating the page
 
@@ -16,10 +26,10 @@ Most changes are a data edit, no HTML needed:
 
 | To change | Edit |
 |---|---|
-| Bookmarks and the home-network link | `data/links.js` |
+| Bookmarks, the home-network link, the Email button | `data/links.js` |
 | Project cards | `data/projects.js` (set `hidden: true` to keep a draft off the page) |
 
-**This site is public.** Never put internal IP addresses, internal hostnames (other than the one home portal), tokens, account details, family details, or anything from a private repo that isn't meant to be shared in these files.
+**This site is public.** Never put internal IP addresses, internal hostnames (other than the one home portal), tokens, account details, family details, employer or application names, or anything from a private repo that isn't meant to be shared in these files.
 
 ## Home network
 
@@ -27,21 +37,22 @@ The RDWNET card links to the home dashboard. RDWNET only answers on home Wi-Fi o
 
 ## On someone else's device
 
-The scratchpad and weather cache are stored in that browser's `localStorage`. The footer's **Clear this site's saved data** button removes them.
+The scratchpad, weather cache, theme and Workbench pin are stored in that browser's `localStorage`. The footer's **Clear this site's saved data** button removes them.
 
 ## Project Structure
 
 ```text
 RyanDanWhite.github.io/
-├── index.html            Page structure: Start, Projects, Fun
+├── index.html            Navbar, About, Projects, Utilities, Fun, Workbench drawer
 ├── README.md
 ├── data/
-│   ├── links.js          Bookmarks and the home-network link
+│   ├── links.js          Bookmarks, home-network link, email
 │   └── projects.js       Project cards
 ├── style/
 │   └── startpage.css     Dark theme, layout, panel and game styling
 └── js/
-    ├── homepage.js       Renders bookmarks and projects; search, date, clear data
+    ├── homepage.js       Renders bookmarks, projects and Email button; search, date, clear data
+    ├── workbench.js      Workbench drawer, pin, shortcuts, light/dark theme
     ├── startpage.js      Clock, ISO copy buttons, scratchpad
     ├── weather.js        Weather, alerts, frost risk, location, caching
     ├── fingerprint.js    Fingerprint Mirror
@@ -63,7 +74,7 @@ Settings live in `WEATHER_CONFIG` at the top of `js/weather.js`.
 
 ## Fingerprint Mirror
 
-Shows visitors what their browser exposes to any site they load: device, browser, languages, display, time zone, and network details. Public IP, ISP, approximate location, and ASN come from a lookup to `ipapi.co` on page load. **Rescan** refreshes the values and **Copy as JSON** exports them.
+Shows visitors what their browser exposes to any site they load: device, browser, languages, display, time zone, and network details. Public IP, ISP, approximate location, and ASN come from a lookup to `ipapi.co`, made only when a visitor opens the panel. **Rescan** refreshes the values and **Copy as JSON** exports them.
 
 Many values are deliberately reduced or withheld by modern browsers (Safari, Firefox and Brave in particular), so results vary by browser and settings.
 

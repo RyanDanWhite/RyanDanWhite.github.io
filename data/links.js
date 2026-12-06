@@ -1,13 +1,21 @@
 /* ==========================================================================
-   BOOKMARKS
+   BOOKMARKS AND CONTACT
    File: data/links.js
 
-   Edit this file to change the bookmarks at the top of the page.
+   Edit this file to change the Workbench bookmarks and the Email button.
    This site is public: never put private addresses, internal hostnames
    other than the one home portal, tokens or personal account URLs here.
    ========================================================================== */
 
 window.SITE_LINKS = {
+
+    /* Email for the hero's Email button. The button stays hidden while
+       either part is empty. The address is split so it never appears
+       whole in the page source, which cuts down scraper spam. */
+    contact: {
+        emailUser: "",
+        emailDomain: ""
+    },
 
     /* The one way into the home network. It only answers on home Wi-Fi
        or over Tailscale; sign-in is RDWNET's own (Authelia). */

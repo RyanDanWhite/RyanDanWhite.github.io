@@ -13,8 +13,8 @@ window.SITE_LINKS = {
        either part is empty. The address is split so it never appears
        whole in the page source, which cuts down scraper spam. */
     contact: {
-        emailUser: "",
-        emailDomain: ""
+        emailUser: "ryan.daniel.white",
+        emailDomain: "gmail.com"
     },
 
     /* The one way into the home network. It only answers on home Wi-Fi

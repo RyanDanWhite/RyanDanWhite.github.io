@@ -4,8 +4,9 @@
 
    Edit this file to change the Projects showcase. Cards appear in this
    order. This site is public, so describe each project, never its
-   internals: no IP addresses, internal hostnames, account names, family
-   details or anything from a private repo that isn't meant to be shared.
+   internals: no IP addresses, internal hostnames, employer, product or
+   application names, account names, family names or anything from a
+   private repo that isn't meant to be shared.
 
    Fields
      name        Card title
@@ -15,22 +16,32 @@
      tags        Short list of tools or topics
      highlight   Optional: one line on what's new or happening now
      links       Optional: [["Label", "https://..."], ...] (public URLs only)
+     source      Where the facts came from (not shown on the page): a local
+                 project folder name, or "Ryan" for things he said directly
      updated     ISO date this card was last checked (YYYY-MM-DD)
      hidden      true keeps the card off the page (drafts, private work)
+
+   Refreshing these cards is a repeatable procedure: see docs/REFRESH.md,
+   then run `node scripts/check-public.mjs` before committing.
    ========================================================================== */
 
 window.SITE_PROJECTS = [
     {
-        name: "CMDB reconciliation pipeline",
-        tagline: "Makes the CMDB match reality.",
+        name: "CMDB remediation pipeline",
+        tagline: "Proves every system agrees on which servers actually exist.",
         description:
-            "Reconciles configuration records against what the backup " +
-            "system actually protects, flags every mismatch, and produces " +
-            "clean, reviewable import files so fixes are repeatable " +
-            "instead of hand-edited.",
+            "Pulls true inventory from the cloud and virtualization " +
+            "platforms, then backup, endpoint-management and CMDB reports, " +
+            "and normalizes them into a star schema. Anti-joins then find " +
+            "servers a system is missing and servers a system still lists " +
+            "as alive that no longer exist, so each gap can be remediated.",
         status: "Active",
-        tags: ["PowerShell", "CSV", "CMDB", "Data quality"],
+        tags: ["PowerShell", "Star schema", "Anti-joins", "CMDB", "Data quality"],
+        highlight:
+            "Backup, endpoint-management and CMDB records each checked " +
+            "against live platform inventory.",
         links: [],
+        source: "Ryan",
         updated: "2026-12-06"
     },
     {
@@ -47,6 +58,7 @@ window.SITE_PROJECTS = [
             "Music moved off Spotify: 6,032 plays of streaming history " +
             "imported into Navidrome.",
         links: [],
+        source: "RDWNET",
         updated: "2026-12-06"
     },
     {
@@ -61,6 +73,7 @@ window.SITE_PROJECTS = [
         tags: ["Python", "Yahoo Finance", "FRED", "DuckDB"],
         highlight: "Milestone 1: five rules benchmarked against VTI and 60/40.",
         links: [],
+        source: "finance_app",
         updated: "2026-12-06"
     },
     {
@@ -75,6 +88,7 @@ window.SITE_PROJECTS = [
         tags: ["Godot 4.5", "GDScript", "Android", "CI", "Playtesting"],
         highlight: "Next: the first build on her phone.",
         links: [],
+        source: "opal_game",
         updated: "2026-12-06"
     },
     {
@@ -86,6 +100,7 @@ window.SITE_PROJECTS = [
         status: "Ongoing",
         tags: ["Electronics", "Hobby"],
         links: [],
+        source: "hardware_tinkering",
         updated: "2026-12-06"
     },
     {
@@ -101,6 +116,7 @@ window.SITE_PROJECTS = [
         links: [
             ["Source", "https://github.com/RyanDanWhite/RyanDanWhite.github.io"]
         ],
+        source: "RyanDanWhite.github.io",
         updated: "2026-12-06"
     }
 ];

@@ -51,15 +51,27 @@ window.SITE_PROJECTS = [
         updated: "2026-12-06"
     },
     {
-        name: "Dollhouse game",
-        tagline: "A 2D paper-doll sandbox for Android.",
+        name: "A game studio of two",
+        tagline: "Building an Android game with my daughter as creative director and lead playtester.",
         description:
-            "A digital dollhouse built in Godot: drag, dress, feed and play " +
-            "with characters and pets across a house and a mall, designed " +
-            "around playtests with its one very important player.",
+            "Drag, dress, feed and play with characters and pets across a " +
+            "house and a mall. Built in Godot with a design doc, roadmap, " +
+            "automated tests in CI, and a playtest log where my daughter's " +
+            "feedback decides what gets built next.",
         status: "Playtesting",
-        tags: ["Godot 4.5", "GDScript", "Android"],
-        highlight: "Next: the first build on a phone.",
+        tags: ["Godot 4.5", "GDScript", "Android", "CI", "Playtesting"],
+        highlight: "Next: the first build on her phone.",
+        links: [],
+        updated: "2026-12-06"
+    },
+    {
+        name: "Hardware tinkering",
+        tagline: "Personal electronics and hardware projects.",
+        description:
+            "Where I take things apart, build small devices and learn how " +
+            "the hardware under the software actually works.",
+        status: "Ongoing",
+        tags: ["Electronics", "Hobby"],
         links: [],
         updated: "2026-12-06"
     },
@@ -78,16 +90,6 @@ window.SITE_PROJECTS = [
         updated: "2026-12-06"
     },
     {
-        name: "Hardware tinkering",
-        tagline: "Details coming soon.",
-        description: "",
-        status: "Planning",
-        tags: [],
-        links: [],
-        updated: "2026-12-06",
-        hidden: true
-    },
-    {
         name: "CMDB Remediation",
         tagline: "Details coming soon.",
         description: "",
@@ -95,6 +97,6 @@ window.SITE_PROJECTS = [
         tags: [],
         links: [],
         updated: "2026-12-06",
-        hidden: true
+        hidden: true    // Until it's de-branded
     }
 ];

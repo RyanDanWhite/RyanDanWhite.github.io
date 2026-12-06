@@ -1184,6 +1184,7 @@ html {
 }
 
 .project-status[data-status="building"],
+.project-status[data-status="ongoing"],
 .project-status[data-status="playtesting"] {
     border-color: var(--color-accent);
     color: var(--color-accent);

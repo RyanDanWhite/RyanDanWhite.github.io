@@ -3,7 +3,8 @@
  * ============================
  * 
  * A simple Breakout game triggered by the easter egg.
- * Controls: Mouse movement for paddle, Arrow keys, Spacebar to restart, Escape to exit.
+ * Controls: mouse or finger drag steers the paddle, or Left/Right arrows.
+ * Space or tap restarts after the game ends; Escape or a tap outside exits.
  */
 
 class BreakoutGame {
@@ -92,19 +93,43 @@ class BreakoutGame {
 	setupEventListeners() {
 		this.trigger.addEventListener('click', () => this.start());
 		
-		document.addEventListener('mousemove', (e) => {
+		// Mouse, pen or finger: steer the paddle toward the pointer.
+		// The canvas can be shrunk by CSS on small screens, so convert
+		// screen pixels to canvas pixels before comparing.
+		const steer = (clientX) => {
 			if (!this.isRunning) return;
-			
+
 			const rect = this.canvas.getBoundingClientRect();
-			const mouseX = e.clientX - rect.left;
-			
+			const pointerX = (clientX - rect.left) * (this.width / rect.width);
+
 			const speed = 6;
-			if (mouseX < this.paddle.x) {
+			if (pointerX < this.paddle.x) {
 				this.paddle.dx = -speed;
-			} else if (mouseX > this.paddle.x + this.paddle.width) {
+			} else if (pointerX > this.paddle.x + this.paddle.width) {
 				this.paddle.dx = speed;
 			} else {
 				this.paddle.dx = 0;
+			}
+		};
+
+		document.addEventListener('mousemove', (e) => steer(e.clientX));
+
+		// Touch: drag anywhere on the game to steer; no page scroll while playing.
+		const onTouch = (e) => {
+			if (!this.isRunning) return;
+			e.preventDefault();
+			if (e.touches.length) steer(e.touches[0].clientX);
+		};
+		this.canvas.addEventListener('touchstart', onTouch, { passive: false });
+		this.canvas.addEventListener('touchmove', onTouch, { passive: false });
+		this.canvas.addEventListener('touchend', () => {
+			this.paddle.dx = 0;
+		});
+
+		// Tap or click the game after it ends to play again.
+		this.canvas.addEventListener('click', () => {
+			if (this.isRunning && this.gameOver) {
+				this.restart();
 			}
 		});
 		
@@ -118,8 +143,7 @@ class BreakoutGame {
 			} else if (e.key === ' ') {
 				e.preventDefault();
 				if (this.gameOver) {
-					this.initGame();
-					this.draw();
+					this.restart();
 				}
 			} else if (e.key === 'Escape') {
 				this.stop();
@@ -152,6 +176,15 @@ class BreakoutGame {
 		this.gameLoop();
 	}
 	
+	restart() {
+		if (this.animationId) {
+			cancelAnimationFrame(this.animationId);
+		}
+		this.gameOver = false;
+		this.initGame();
+		this.gameLoop();
+	}
+
 	stop() {
 		this.isRunning = false;
 		this.overlay.classList.remove('active');
@@ -268,8 +301,8 @@ class BreakoutGame {
 			this.ctx.fillText(message, this.width / 2, this.height / 2 - 10);
 			
 			this.ctx.font = '12px Arial';
-			this.ctx.fillText('Press Space to Restart', this.width / 2, this.height / 2 + 15);
-			this.ctx.fillText('Press Escape to Exit', this.width / 2, this.height / 2 + 30);
+			this.ctx.fillText('Space or tap to restart', this.width / 2, this.height / 2 + 15);
+			this.ctx.fillText('Escape or tap outside to exit', this.width / 2, this.height / 2 + 30);
 		}
 	}
 }

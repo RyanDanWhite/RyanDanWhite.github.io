@@ -105,16 +105,17 @@ window.SITE_PROJECTS = [
         name: "Hardware tinkering",
         tagline: "Small Wi-Fi sensor and automation builds for my smart home.",
         description:
-            "Wi-Fi sensor nodes on ESP32 and ESP8266 boards with ESPHome, " +
-            "for Home Assistant: temperature, humidity and light sensors, and a " +
+            "ESP32 and ESP8266 boards running ESPHome, feeding Home " +
+            "Assistant: temperature, humidity and light sensors, and a " +
             "plant-watering rig with soil-moisture sensors, pumps and a " +
             "relay board. Where I learn how the hardware under the " +
             "software actually works.",
-        status: "Planning",
+        status: "Building",
         tags: ["ESP32", "ESPHome", "Home Assistant", "Electronics", "IoT"],
         highlight:
-            "Parts bench catalogued; next up, a four-zone plant " +
-            "waterer on an ESP32.",
+            "Prototyping now: a sensor node and a four-zone ESP32 plant " +
+            "waterer on jumper wires. Next: solder them and fit them " +
+            "into project boxes.",
         links: [],
         source: "hardware_tinkering",
         updated: "2026-12-11"

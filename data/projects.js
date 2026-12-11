@@ -38,11 +38,12 @@ window.SITE_PROJECTS = [
         status: "Active",
         tags: ["PowerShell", "Star schema", "Anti-joins", "CMDB", "Data quality"],
         highlight:
-            "Backup, endpoint-management and CMDB records each checked " +
-            "against live platform inventory.",
+            "In validation: teams are checking its output against their " +
+            "current compliance process, while exceptions and crosswalks " +
+            "clear false positives on the way to operational use.",
         links: [],
         source: "Ryan",
-        updated: "2026-12-06"
+        updated: "2026-12-11"
     },
     {
         name: "RDWNET GitOps homelab",

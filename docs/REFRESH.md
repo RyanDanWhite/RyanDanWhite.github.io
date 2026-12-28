@@ -9,10 +9,9 @@ Each card has a `source` field that says where its facts come from.
 | Card | `source` | Where to read |
 |---|---|---|
 | CMDB remediation pipeline | `Ryan` | No folder. Facts come from Ryan directly. Ask him what changed. |
-| RDWNET GitOps homelab | `RDWNET` | `README.md`, `homelab/TODO.md`, the newest entries in `homelab/documents/DECISIONS.md` |
-| ETF & macro research pipeline | `finance_app` | `readme.md`, `docs/PLAN.md`, newest folder in `reports/` (dates only, never the readings) |
+| RDWNET GitOps homelab | `RDWNET` | `README.md`, `homelab/TODO.md`, the newest entries in `homelab/documents/DECISIONS.md`. The household budget lives here now (it replaced the separate finance project), so describe it here and never show amounts. |
 | A game studio of two | `opal_game` | `README.md`, "Where we are" in `docs/ROADMAP.md`, the newest entry in `docs/PLAYTESTS.md` |
-| Hardware tinkering | `hardware_tinkering` | Any README or notes in the folder. It was empty on 2026-12-06, so ask Ryan. |
+| Hardware tinkering | `hardware_tinkering` | `inventory.md` and the `*-plan.md` build plans. Say "live" only for what a plan or Ryan confirms is working. |
 | This site | `RyanDanWhite.github.io` | This repo's README and recent commits |
 
 The folders are on Ryan's PC (paths are in Claude's project memory, not here). Claude reaches them through the project's approved device folders. They are read-only for this job: never edit another project's files.

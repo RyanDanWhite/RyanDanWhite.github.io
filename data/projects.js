@@ -52,36 +52,19 @@ window.SITE_PROJECTS = [
             "One Proxmox server running the apps in Docker, a Raspberry Pi " +
             "that watches it, a Synology NAS for every file and an off-site " +
             "backup server. Single sign-on for the whole family, remote " +
-            "access over Tailscale, and everything rebuildable from the repo.",
+            "access over Tailscale, a household budget kept as code, and " +
+            "everything rebuildable from the repo.",
         status: "Active",
-        tags: ["Proxmox", "OpenTofu", "Ansible", "Docker", "Traefik", "GitOps"],
+        tags: ["Proxmox", "OpenTofu", "Ansible", "Docker", "GitOps", "Renovate"],
         highlight:
-            "Now converges on its own: a nightly job applies the main " +
-            "branch, every program and agent has its own named account, " +
-            "and smart-TV settings are drift-checked with alerts.",
+            "This month: the budget became config applied on every " +
+            "converge (replacing a custom finance app), meal plans fill " +
+            "the grocery list, important papers are scanned and " +
+            "searchable, a second household runs as its own site, and " +
+            "every container image is pinned and updated by reviewed PRs.",
         links: [],
         source: "RDWNET",
-        updated: "2026-12-11"
-    },
-    {
-        name: "Household money engine & quant lab",
-        tagline: "One clear money decision a month, backed by a research lab.",
-        description:
-            "A rules-based routing engine turns the household's balances " +
-            "and goals into one monthly directive, with any judgment call " +
-            "laid out with its options and numbers. A separate quant lab " +
-            "tests allocation rules against buy-and-hold after costs, and " +
-            "a rule only changes when the evidence survives. Research, not " +
-            "advice: it never places trades.",
-        status: "Building",
-        tags: ["Python", "Rules engine", "DuckDB", "Backtesting", "CI", "Data privacy"],
-        highlight:
-            "Plan red-teamed and ratified; the app and the lab are split " +
-            "so the app stands alone, and CI blocks cross-imports, secrets " +
-            "and anything shaped like personal data.",
-        links: [],
-        source: "finance_app",
-        updated: "2026-12-11"
+        updated: "2026-12-28"
     },
     {
         name: "A game studio of two",
@@ -99,26 +82,27 @@ window.SITE_PROJECTS = [
             "Next: the first build on her phone.",
         links: [],
         source: "opal_game",
-        updated: "2026-12-11"
+        updated: "2026-12-28"
     },
     {
         name: "Hardware tinkering",
         tagline: "Small Wi-Fi sensor and automation builds for my smart home.",
         description:
             "ESP32 and ESP8266 boards running ESPHome, feeding Home " +
-            "Assistant: temperature, humidity and light sensors, and a " +
-            "plant-watering rig with soil-moisture sensors, pumps and a " +
-            "relay board. Where I learn how the hardware under the " +
-            "software actually works.",
+            "Assistant: a workbench sensor node, a four-zone plant " +
+            "waterer with soil-moisture sensors, pumps and relays, and a " +
+            "temperature- and humidity-controlled fermentation chamber. " +
+            "Where I learn how the hardware under the software works.",
         status: "Building",
         tags: ["ESP32", "ESPHome", "Home Assistant", "Electronics", "IoT"],
         highlight:
-            "Prototyping now: a sensor node and a four-zone ESP32 plant " +
-            "waterer on jumper wires. Next: solder them and fit them " +
-            "into project boxes.",
+            "First node is live: an ESP8266 on the workbench reporting " +
+            "temperature and humidity. Build plans are written for the " +
+            "plant waterer, the node's enclosure and the fermentation " +
+            "chamber.",
         links: [],
         source: "hardware_tinkering",
-        updated: "2026-12-11"
+        updated: "2026-12-28"
     },
     {
         name: "This site",
@@ -134,6 +118,6 @@ window.SITE_PROJECTS = [
             ["Source", "https://github.com/RyanDanWhite/RyanDanWhite.github.io"]
         ],
         source: "RyanDanWhite.github.io",
-        updated: "2026-12-11"
+        updated: "2026-12-28"
     }
 ];

@@ -38,11 +38,12 @@ window.SITE_PROJECTS = [
         status: "Active",
         tags: ["PowerShell", "Star schema", "Anti-joins", "CMDB", "Data quality"],
         highlight:
-            "Backup, endpoint-management and CMDB records each checked " +
-            "against live platform inventory.",
+            "In validation: teams are checking its output against their " +
+            "current compliance process, while exceptions and crosswalks " +
+            "clear false positives on the way to operational use.",
         links: [],
         source: "Ryan",
-        updated: "2026-12-06"
+        updated: "2026-12-11"
     },
     {
         name: "RDWNET GitOps homelab",
@@ -51,30 +52,19 @@ window.SITE_PROJECTS = [
             "One Proxmox server running the apps in Docker, a Raspberry Pi " +
             "that watches it, a Synology NAS for every file and an off-site " +
             "backup server. Single sign-on for the whole family, remote " +
-            "access over Tailscale, and everything rebuildable from the repo.",
+            "access over Tailscale, a household budget kept as code, and " +
+            "everything rebuildable from the repo.",
         status: "Active",
-        tags: ["Proxmox", "OpenTofu", "Ansible", "Docker", "Traefik", "GitOps"],
+        tags: ["Proxmox", "OpenTofu", "Ansible", "Docker", "GitOps", "Renovate"],
         highlight:
-            "Music moved off Spotify: 6,032 plays of streaming history " +
-            "imported into Navidrome.",
+            "This month: the budget became config applied on every " +
+            "converge (replacing a custom finance app), meal plans fill " +
+            "the grocery list, important papers are scanned and " +
+            "searchable, a second household runs as its own site, and " +
+            "every container image is pinned and updated by reviewed PRs.",
         links: [],
         source: "RDWNET",
-        updated: "2026-12-06"
-    },
-    {
-        name: "ETF & macro research pipeline",
-        tagline: "A nightly research lab for simple investing rules.",
-        description:
-            "Collects free market and macro data every night and tests " +
-            "well-documented allocation rules (trend, momentum, " +
-            "diversification) against buy-and-hold, after trading costs. " +
-            "A research tool, not advice, and it never places trades.",
-        status: "Building",
-        tags: ["Python", "Yahoo Finance", "FRED", "DuckDB"],
-        highlight: "Milestone 1: five rules benchmarked against VTI and 60/40.",
-        links: [],
-        source: "finance_app",
-        updated: "2026-12-06"
+        updated: "2026-12-28"
     },
     {
         name: "A game studio of two",
@@ -86,22 +76,33 @@ window.SITE_PROJECTS = [
             "feedback decides what gets built next.",
         status: "Playtesting",
         tags: ["Godot 4.5", "GDScript", "Android", "CI", "Playtesting"],
-        highlight: "Next: the first build on her phone.",
+        highlight:
+            "The whole house is now illustrated art, and kids can be " +
+            "dressed in tops and bottoms that fit standing or sitting. " +
+            "Next: the first build on her phone.",
         links: [],
         source: "opal_game",
-        updated: "2026-12-06"
+        updated: "2026-12-28"
     },
     {
         name: "Hardware tinkering",
-        tagline: "Personal electronics and hardware projects.",
+        tagline: "Small Wi-Fi sensor and automation builds for my smart home.",
         description:
-            "Where I take things apart, build small devices and learn how " +
-            "the hardware under the software actually works.",
-        status: "Ongoing",
-        tags: ["Electronics", "Hobby"],
+            "ESP32 and ESP8266 boards running ESPHome, feeding Home " +
+            "Assistant: a workbench sensor node, a four-zone plant " +
+            "waterer with soil-moisture sensors, pumps and relays, and a " +
+            "temperature- and humidity-controlled fermentation chamber. " +
+            "Where I learn how the hardware under the software works.",
+        status: "Building",
+        tags: ["ESP32", "ESPHome", "Home Assistant", "Electronics", "IoT"],
+        highlight:
+            "First node is live: an ESP8266 on the workbench reporting " +
+            "temperature and humidity. Build plans are written for the " +
+            "plant waterer, the node's enclosure and the fermentation " +
+            "chamber.",
         links: [],
         source: "hardware_tinkering",
-        updated: "2026-12-06"
+        updated: "2026-12-28"
     },
     {
         name: "This site",
@@ -117,6 +118,6 @@ window.SITE_PROJECTS = [
             ["Source", "https://github.com/RyanDanWhite/RyanDanWhite.github.io"]
         ],
         source: "RyanDanWhite.github.io",
-        updated: "2026-12-06"
+        updated: "2026-12-28"
     }
 ];
